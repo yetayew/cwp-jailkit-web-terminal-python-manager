@@ -1,0 +1,184 @@
+<div class="tab-pane fade active in" id="python_apps_tab">
+    <div id="_python_apps_list_container">
+        <div class="python-heading">
+            <h4>python Applications list</h4>
+            <div>
+                <button class="btn btn-primary" id="_python_install_btn" onclick="addNewpythonApp()">
+                    <i class="fa fa-plus"></i> New application
+                </button>
+            </div>
+        </div>
+        <div class="action-loader" id="_python_apps_list_loader">
+            <span><i class="fa fa-circle-o-notch fa-spin"></i></span>
+            <h5 id="">Loading app list</h5>
+        </div>
+        <div id="_python_apps_list_wrapper">
+        
+        </div>
+    </div>
+
+    <div id="_python_apps_newform_window" style="display:none;">
+        <div id="_python_apps_newform_wrapper">
+            <div class="python-apps-newform">
+                <div class="python-heading">
+                    <h4 id="_python_form_title"></h4>
+                    <div>
+                        <button class="btn btn-danger python-app-form-btn" onclick="cancelFormpythonApp()">
+                            <i class="fa fa-ban"></i> Cancel
+                        </button>
+                        <button class="btn btn-primary python-app-form-btn" onclick="saveNewpythonApp()">
+                            <i class="fa fa-floppy-o"></i> Save
+                        </button>
+                    </div>
+                </div>
+                <div id="python_app_quick_actions_container">
+                    <button class="btn btn-sm btn-warning" id="_pip_install_btn_form" onclick="pipInstallpythonApp(this)"><i class="fa fa-angle-right"></i>PIP install</button>
+                    <button class="btn btn-sm btn-danger"  onclick="pythonAppStatusInForm(this,'stop')"><i class="fa fa-stop"></i>Stop</button>
+                    <button class="btn btn-sm btn-success" onclick="pythonAppStatusInForm(this,'start')"><i class="fa fa-play"></i>Start</button>
+                    <button class="btn btn-sm btn-default" onclick="pythonAppStatusInForm(this,'restart')"><i class="fa fa-refresh"></i>Restart</button>
+                    <button class="btn btn-sm btn-info" onclick="pythonAppViewLogInForm(this,'restart')"><i class="fa fa-file-text-o "></i>View log</button>
+                </div>
+                <div class="panel-group" id="_python_accordion_apps">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a class="accordion-toggle" data-toggle="collapse" href="#collapse_gen_settins">General settings</a>
+                                <input type="hidden" id="_python_app_form_type">
+                            </h4>
+                        </div>
+                        <div id="collapse_gen_settins" class="panel-collapse collapse in">
+                            <div class="row row-app-form">
+                                <div class="col-md-4">
+                                    <label for="">User account: <small class="required-asterisk">*</small></label>
+                                </div>
+                                <div class="col-md-8" id="_python_app_form_user">
+                                    <select class="form-control" name="" id="">
+                                        <option value="" id=""></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row row-app-form">
+                                <div class="col-md-4">
+                                    <label for="">python Version: <small class="required-asterisk">*</small></label>
+                                </div>
+                                <div class="col-md-8" id="_python_app_form_python">
+                                    <select class="form-control" name="" id="">
+                                        <option value="" id=""></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row row-app-form">
+                                <div class="col-md-4">
+                                    <label for="">Descriptive name: <small class="required-asterisk">*</small></label>
+                                    <small>Name which will identify the application.</small>
+                                </div>
+                                <div class="col-md-8">
+                                    <input type="text" class="form-control required-data" name="" placeholder="My awesome app" id="_python_app_desc_name">
+                                </div>
+                            </div>
+                            <div class="row row-app-form">
+                                <div class="col-md-4">
+                                    <label for="">Application mode: <small class="required-asterisk">*</small></label>
+                                    <small>Adds value for PYTHON_ENV variable</small>
+                                </div>
+                                <div class="col-md-8">
+                                    <select class="form-control" name="" id="_python_app_mode">
+                                        <option value="development">Development</option>
+                                        <option value="production">Production</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row row-app-form">
+                                <div class="col-md-4">
+                                    <label for="">Path: <small class="required-asterisk">*</small></label>
+                                    <small>Physical path to the location where application is stored on the server:</small>
+                                </div>
+                                <div class="col-md-8 python-app-path-selector" id="_python_path_wrapper">
+                                    <div id="_python_path_selector_wrapper">
+                                        <span class="btn btn-white dir-sel-btn" data-toggle="tooltip" data-placement="bottom" title="" onclick="showExplorer()"
+                                            data-original-title="Click to choose the base path for your subdomain.">
+                                            <i class="fa fa-home" aria-hidden="true"></i>
+                                            <div id="dirsel">/home/</div>
+                                        </span>
+                                    </div>
+                                    <!-- <input type="text" class="form-control" name="" id="dirdel_extra_path"> -->
+                                </div>
+                            </div>
+                            <div class="row row-app-form">
+                                <div class="col-md-4">
+                                    <label for="">Startup file: <small class="required-asterisk">*</small></label>
+                                </div>
+                                <div class="col-md-8">
+                                    <input type="text" class="form-control required-data" name="" placeholder="app.py" id="_python_app_start_file">
+                                </div>
+                            </div>
+                            <div class="row row-app-form">
+                                <div class="col-md-4">
+                                    <label for="">URL:</label>
+                                    <small>HTTP or HTTPS URI which will link your application.</small>
+                                </div>
+                                <div class="col-md-8 python-url-selector">
+                                    <div id="python_url_selector_select">
+                            
+                                    </div>
+                                    <!-- <span class="python-url-selector-separator">/</span>
+                                     <input type="text" class="form-control" style="width: 38%;" placeholder="myawesomeapp" name="" id="_python_app_uri">
+                                    <span class="python-url-selector-separator">:</span> -->
+                                    <div class="python-app-port-info">
+                                        <span class="fa-stack" data-placement="top" data-toggle="tooltip" title="Port where the application runs, adds PORT on ENV_VARS">
+                                            <i class="fa fa-circle fa-stack-2x"></i>
+                                            <i class="fa fa-info fa-stack-1x fa-inverse"></i>
+                                        </span>
+                                        <label for="">Port</label>
+                                    </div>
+                                    <div class="python-url-selector-input">
+                                        <input type="text" maxlength="5" onkeypress="return isNumber(event)" class="form-control" placeholder="4200" name="" id="_python_app_port">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row row-app-form">
+                                <div class="col-md-12">
+                                    <label for=""><small class="required-asterisk">*</small> Required field.</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a class="accordion-toggle" id="_python_envvars_collapse" data-toggle="collapse" href="#_python_collapse_env_settings">Environment variables</a>
+                            </h4>
+                        </div>
+                        <div id="_python_collapse_env_settings" class="panel-collapse collapse">
+                            <div class="row row-app-form" id="_python_envars_list_header">
+                                <div class="col-md-5">
+                                    <label for="">KEY</label>
+                                </div>
+                                <div class="col-md-5">
+                                    <label for="">Value</label>
+                                </div>
+                                <div class="col-md-2">
+                                    
+                                </div>
+                            </div>
+                            <div id="_python_envars_list_container">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="python-footer">
+                    <div>
+                        <button class="btn btn-danger python-app-form-btn" onclick="cancelFormpythonApp()">
+                            <i class="fa fa-ban"></i> Cancel
+                        </button>
+                        <button class="btn btn-primary python-app-form-btn" onclick="saveNewpythonApp()">
+                            <i class="fa fa-floppy-o"></i> Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
