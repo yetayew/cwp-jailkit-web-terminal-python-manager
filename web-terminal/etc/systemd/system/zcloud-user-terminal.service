@@ -1,1 +1,15 @@
+[Unit]
+Description=Zcloud User Web Terminal
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/usr/local/cwpsrv/var/sockets
+ExecStart=/opt/nvm/versions/node/v22.23.4/bin/node /usr/local/cwpsrv/var/sockets/web_terminal_server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
 
