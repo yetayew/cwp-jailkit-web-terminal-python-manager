@@ -26,7 +26,7 @@ Shows the administrator-side Jailkit configuration relevant to enabling or disab
 
 A terminal session screenshot may be added here to demonstrate terminal access within a test user's jailed environment.
 
-Suggested filename: `web-terminal-session.png`
+**File:** `web-terminal-user-panel.png`
 
 ## Python Application Manager
 
