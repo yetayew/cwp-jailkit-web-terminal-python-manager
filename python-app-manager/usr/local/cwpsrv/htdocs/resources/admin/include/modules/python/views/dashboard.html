@@ -1,0 +1,101 @@
+<script type="text/javascript" src="design/3rdparty/datatables/js/jquery.dataTables.min.js"></script>
+<script src="design/plugins/forms/select2/select2.js" defer></script>
+<link rel="stylesheet" href="design/3rdparty/datatables/css/jquery.dataTables.min.css">
+
+<script type="text/javascript">
+    let installing = <?php echo ($mod_vars['installing'] ? 'true' : 'false'); ?>;
+    let version_list = [];
+    let version_availables = [];
+    let log_install_lines = [];
+    let log_install_lines_index = 0;
+    let logs_modal_time = null;
+    let ver_list_table = null;
+</script>
+
+<!--  Include JS files that rely on these variables -->
+<script><?php echo $js_main ?></script>
+<script><?php echo $js ?></script>
+<script><?php echo $explor ?></script>
+<script><?php echo $consol ?></script>
+
+<div class="container-fluid">
+    <?php if ($mod_vars['pyenv_installed'] === true): ?>
+    <div class="row" id="_python_main_screen">
+        <div class="col-md-9" id="_python_main_col">
+            <div class="panel panel-default">
+                <div class="panel-body python-panel-body" id="">
+                    <div class="tabs inside-panel">
+                        <ul class="nav nav-tabs">
+
+                            <li id="_tab_button_apps" class="active">
+                                <a href="#python_apps_tab" class="active" data-toggle="tab" aria-expanded="false"><i
+                                        class="fa fa-puzzle-piece"></i>Applications</a>
+                            </li>
+                            <li id="_tab_button_installed">
+                                <a href="#python_installed_tab" data-toggle="tab" aria-expanded="false">
+                                    <i class="fa fa-cogs"></i>Configurations
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <?php echo $versions; ?>
+                            <?php echo $apps; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3" id="_python_info_col">
+            <div class="panel panel-default">
+                <div class="panel-heading python-info-heading">
+                    <h4>CWP python Engine</h4>
+                </div>
+                <div class="panel-body">
+                    <p class="python-sidebar-info-p">
+                        It is a suite of tools, which CWP combines and allows you to deploy and run python applications
+                        in various available versions, very quickly and easily.
+                    </p>
+                    <button class="btn btn-danger" onclick="confirmRemoveCWPpython()"><i
+                            class="fa fa-trash"></i>Uninstall CWP python tools</button>
+                </div>
+            </div>
+        </div>
+    </div>
+  <!--
+    <div id="_pyenv_uninstall_all_loader">
+        <div class="action-loader">
+            <span><i class="fa fa-circle-o-notch fa-spin"></i></span>
+            <h5>Unistalling CWP python Engine tools.</h5>
+        </div>
+    </div>  
+   -->
+    <?php endif; ?>
+    <?php if ($mod_vars['pyenv_installed'] !== true): ?>
+    <div class="row" id="_python_pyenv_not_installed" >
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading python-panel-heading">
+                    <h4>Install CWP python Application Manager</h4>
+                </div>
+                <div class="panel-body" style="padding-top:5px" id="rules_editor_wrapper">
+                    <div class="python-heading">
+                        <h4 class="python-title-not-installed"><strong>CWP python application manager:</strong>
+                            <span class="label label-danger mr6 mb6" id="no_instalation_alert">
+                                <i style="color:#fff" class="brocco-icon-cancel"></i> Not installed
+                            </span>
+                        </h4>
+                    </div>
+                    <h5>What is CWP python Engine?</h5>
+                    <p>It is a suite of tools, which CWP combines and allows you to deploy and run python applications
+                        in various available versions, very quickly and easily.</p>
+                    <h5>You need to install CWP python Engine.</h5>
+                    <button class="btn btn-primary" onclick="installpyenv(this)"><i class="fa fa-download"></i> Install
+                        now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+</div>
+
+<?php include __DIR__ . '/modals.html'; ?>
