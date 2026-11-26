@@ -1,0 +1,84 @@
+<div class="tab-pane fade" id="python_installed_tab" >
+    <div class="panel-group" id="">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a class="accordion-toggle" data-toggle="collapse"
+                        href="#_python_collapse_versions">Environment variables</a>
+                </h4>
+            </div>
+            <div id="_python_collapse_versions" class="panel-collapse collapse in">
+                <div id="_python_main_loader">
+                    <div class="action-loader" id="">
+                        <span><i class="fa fa-circle-o-notch fa-spin"></i></span>
+                        <h5 id="_main_loader_title">Starting module</h5>
+                    </div>
+                </div>
+                <div id="_python_main_table">
+                    <input type="text" value="" id="_python_ver_path_copy">
+                    <div class="python-heading">
+                        <h4>Installed python Versions</h4>
+                        <div>
+                            <?php if ($mod_vars['pyenv_installing'] !== true): ?>
+                            <button class="btn btn-primary" id="_python_install_btn"  onclick="installationModal()">
+                                <i class="fa fa-plus"></i> Install more
+                            </button>
+                            <?php endif; ?>
+                            <?php if ($mod_vars['pyenv_installing'] === true): ?>
+                            <div id="_python_installing_log_loader" >
+                                <h5>Installation in progress
+                                    <a href="#" onclick="viewInstallationLogModal()">
+                                        <small><i class="fa fa-file-text text-primary"></i>View log</small>
+                                    </a>
+                                </h5>
+                                <div class="python-loader">
+                                    <div class="python-loader-bar"></div>
+                                    <div class="python-loader-bar"></div>
+                                    <div class="python-loader-bar"></div>
+                                </div>
+                                <!-- <div>
+                                                <button title="Click to view log" data-toggle="tooltip" data-placement="top" class="btn btn-primary" id="_python_installing_log_btn" onclick="viewInstallationLogModal()">
+                                                    <i class="fa fa-edit"></i> Log
+                                                </button>
+                                            </div> -->
+                            </div> 
+                            <?php endif; ?> 
+                        </div>
+                    </div>
+                    <div id="_python_main_table_wrapper">
+            
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a class="accordion-toggle" data-toggle="collapse" href="#_python_collapse_uservars">python User panel Configuration</a>
+                </h4>
+            </div>
+            <div id="_python_collapse_uservars" class="panel-collapse collapse">
+                <div class="checkbox-custom">
+                    <input class="python-ver-toinstall" <?= !empty($mod_vars['usr_config']['python_config']['user_enabled']) ? 'checked' : '' ?> type="checkbox" id="chk_enable_python_usr" value="">
+                    <label for="chk_enable_python_usr">
+                        <b>python enabled in User panel</b>
+                    </label>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <span><b>Port range</b> where users' applications will run</span>
+                </div>
+                <div class="portrange-container"> 
+                    <label for="">
+                        From
+                    </label>
+                    <input class="form-control port-range-input" value="<?= $mod_vars['usr_config']['python_config']['port_range'][0] ?? '' ?>" placeholder="60000" type="input" maxlength="6" id="_port_range_max_">
+                    <label for="">
+                        To
+                    </label>
+                    <input class="form-control port-range-input" value="<?= $mod_vars['usr_config']['python_config']['port_range'][1] ?? '' ?>" placeholder="70000" type="input" maxlength="6" id="_port_range_min_">
+                </div>
+                <button class="btn btn-primary" onclick="saveUserConfig(this)"><i class="fa fa-floppy-o"></i> Save user configurations</button>
+          </div>
+        </div>
+    </div>
+</div>
