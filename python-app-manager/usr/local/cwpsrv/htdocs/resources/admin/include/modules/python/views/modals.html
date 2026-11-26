@@ -1,0 +1,294 @@
+<div class="modal fade" id="modal_pyenv_install" tabindex="-1" role="dialog" aria-labelledby="videoModal" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center" style="width:400px">
+            <div class="modal-content">
+                <div class="modal-header hide-in-modal">
+                    <h5 class="python-modal-title modal-title text-center">
+                        python Installation
+                    </h5>
+                </div>
+                <div class="modal-body">
+                    <div class="action-loader" id="_pyenv_install_loader">
+                        <span><i class="fa fa-circle-o-notch fa-spin"></i></span>
+                        <h5 id="_main_loader_title">Loading available python versions</h5>
+                    </div>
+                    <div id="_pyenv_install_version_list">
+
+                    </div>
+                </div>
+                <div class="modal-footer hide-in-modal">
+                    <button type="button" class="btn btn-warning" data-dismiss="modal" id="">
+                        <i class="fa fa-ban" aria-hidden="true"></i> 
+                        Cancel
+                    </button>
+                    <button onclick="confirmpythonInstall()" disabled id="_btn_mk_python_install" class="btn btn-success">
+                        <i class="fa fa-download" aria-hidden="true"></i> Install selecteds
+                    </button>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="modal_python_app_log" tabindex="-1" role="dialog" aria-labelledby="videoModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="modal_python_app_log_title" class="python-modal-title modal-title text-center">
+                    pip Install log
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="action-loader" id="python_app_log_loader">
+                    <span><i class="fa fa-circle-o-notch fa-spin"></i></span>
+                    <h5>Loading application log</h5>
+                </div>
+                
+                <div id="python_app_log_wrapper">
+                    <div>
+                        <h5 class="python-app-loger-controls">Get last 
+                            <select name="" class="form-control" id="_python_app_logger_lines_qty">
+                                <option value="20">20</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                                <option value="200">200</option>
+                            </select>
+                            lines
+                            <button id="_python_app_logger_refresh_btn" onclick="refeshpythonAppLog(this)" class="btn btn-default btn-md"><i class="fa fa-refresh"></i> Refresh</button>
+                        </h5>
+                    </div>
+                    <div id="python_app_log_container">
+                    
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-warning" data-dismiss="modal" id="">
+                    <i class="fa fa-ban" aria-hidden="true"></i> 
+                    Close
+                </button>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="modal_pip_install_log" tabindex="-1" role="dialog" aria-labelledby="videoModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="python-modal-title modal-title text-center">
+                    pip Install log
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="action-loader" id="_pip_install_log_loader">
+                    <span><i class="fa fa-circle-o-notch fa-spin"></i></span>
+                    <h5>Loading log</h5>
+                </div>
+                <div id="_pip_install_log_container">
+                    <div id="_pip_install_log_loading">
+                        <div class="python-loader">
+                            <div class="python-loader-bar"></div>
+                            <div class="python-loader-bar"></div>
+                            <div class="python-loader-bar"></div>
+                        </div>
+                    </div>
+                    <div id="_pip_install_log_container_log">
+
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-warning" data-dismiss="modal" id="">
+                    <i class="fa fa-ban" aria-hidden="true"></i> 
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="modal_pyenv_install_log" tabindex="-1" role="dialog" aria-labelledby="videoModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="python-modal-title modal-title text-center">
+                    python Installation log
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="action-loader" id="_pyenv_install_log_loader">
+                    <span><i class="fa fa-circle-o-notch fa-spin"></i></span>
+                    <h5>Loading installation log</h5>
+                </div>
+                <div id="_pyenv_install_log_container">
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-warning" data-dismiss="modal" id="">
+                    <i class="fa fa-ban" aria-hidden="true"></i> 
+                    Close
+                </button>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="modal_pyenv_uninstall_confirm" tabindex="-1" role="dialog" aria-labelledby="videoModal" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="python-modal-title modal-title text-center">
+                    Uninstall python version
+                </h5>
+            </div>
+            <div class="modal-body">
+                <h5>You are about to uninstall a python</h5>
+                <p>Version to uninstall:</p>
+                <b><span id="_python_del_alert_version"></span></b>
+                <h5>Please confirm you want to continue?</h5>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-warning" data-dismiss="modal" id="">
+                    <i class="fa fa-ban" aria-hidden="true"></i> 
+                    Close
+                </button>
+                <button id="_python_confirmation_del_btn" class="btn btn-primary">
+                    <i class="fa fa-check-circle" aria-hidden="true"></i> 
+                    Continue
+                </button>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="modal_pyenv_uninstall_cwppython" tabindex="-1" role="dialog" aria-labelledby="videoModal" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="python-modal-title modal-title text-center">
+                    Attention
+                </h5>
+            </div>
+            <div class="modal-body">
+                <h5>You are about to remove whole CWP python Engine.</h5>
+                <p>All applications will stop working, domains pointing to an application will be restored to its default configuration.</p>
+                <h5>Please confirm you want to continue?</h5>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-warning" data-dismiss="modal" id="">
+                    <i class="fa fa-ban" aria-hidden="true"></i> 
+                    Close
+                </button>
+                <button onclick="removeCWPpythonConfirmed()" class="btn btn-primary">
+                    <i class="fa fa-check-circle" aria-hidden="true"></i> 
+                    Continue
+                </button>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="modal_file_explorer" tabindex="-1" role="dialog" aria-labelledby="videoModal" aria-hidden="true">
+    <div class="modal-dialog" style="width: 500px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="python-modal-title modal-title text-center">
+                    Select application path
+                </h5>
+            </div>
+            <div class="modal-body">
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" disabled class="btn btn-success btn-block disabled" id="sel_path_btn"
+                    onclick="selCurrentPath()">
+                    <i class="fa fa-thumb-tack" aria-hidden="true"></i> Choose current path
+                </button>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="modal_app_delete_confirm" tabindex="-1" role="dialog" aria-labelledby="videoModal" aria-hidden="true">
+    <div class="modal-dialog" style="width: 500px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="python-modal-title modal-title text-center">
+                    Confirm application delete
+                </h5>
+            </div>
+            <div class="modal-body">
+                <h5>You are about to remove a python Application</h5>
+                <p id="confirm_app_delete_name"></p>
+                <h5>Please confirm you want to continue?</h5>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-warning" data-dismiss="modal" id="">
+                    <i class="fa fa-ban" aria-hidden="true"></i> 
+                    Close
+                </button>
+                <button id="_python_app_confirm_del_btn" class="btn btn-primary">
+                    <i class="fa fa-check-circle" aria-hidden="true"></i> 
+                    Continue
+                </button>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="_modal_pip_command_app" tabindex="-1" role="dialog" aria-labelledby="videoModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="python-modal-title modal-title text-center">
+                    Run command on application: <span id="_console_command_app_name_"></span>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div id="_pip_command_app_controls_container_" class="">
+                    <div class="form-group">
+                        <label for="_modal_command_on_app_">Enter command:</label>
+                        <input type="text" placeholder="Enter the command"class="form-control" id="_modal_command_on_app_">
+                        <input type="hidden" name="_modal_command_on_app_key_" id="_modal_command_on_app_key_" value="">
+                    </div>
+                    <button class="btn btn-primary" id="_button_modal_app_send_commad_" onclick="sendpipCommandOnApp(this)">
+                        <i class="fa fa-play" aria-hidden="true"></i>
+                        Run command.
+                    </button>
+                </div>
+                <div id="_pip_command_app_log_loading">
+                    <div class="python-loader">
+                        <div class="python-loader-bar"></div>
+                        <div class="python-loader-bar"></div>
+                        <div class="python-loader-bar"></div>
+                    </div>
+                </div>
+                <div id="_pip_command_app_log_container_">
+                
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div id="_modal_command_prevent_handler_">
+                    <button type="button" class="btn btn-warning" onclick="dismissModalCommand()">
+                        <i class="fa fa-ban" aria-hidden="true"></i>
+                        Close
+                    </button>
+                </div>
+                <div id="_modal_command_prevent_close_wrapper_">
+                    <div id="_modal_command_prevent_close_">
+                        <h5>Command is still running, confirm you want to close</h5>
+                        <button type="button" class="btn btn-warning" id="">
+                            <i class="fa fa-ban" aria-hidden="true"></i>
+                            Cancel
+                        </button>
+                        <button type="button" class="btn btn-primary" data-dismiss="modal" id="">
+                            <i class="fa fa-times-circle" aria-hidden="true"></i>
+                            Yes close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
