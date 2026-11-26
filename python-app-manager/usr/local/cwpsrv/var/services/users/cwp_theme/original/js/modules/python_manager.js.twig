@@ -1,0 +1,508 @@
+let uchip = null;
+let apps_table = null;
+let app_list = JSON.parse('{{mod.app_list|json_encode|raw}}');
+let domain_list = JSON.parse('{{mod.domain_list|json_encode|raw}}');
+let version_list = JSON.parse('{{mod.version_list|json_encode|raw}}');
+$(document).ready(function () {
+    {% if mod.isie == 1 %}
+    uchip = new $.Uchip();
+    {% else %}
+    uchip = new Uchip();
+    {% endif %}
+    renderDomainSelect();
+    renderpythonAppList();
+    renderpythonList();
+    // emptyEnvVarsAppRender();
+});
+// function emptyEnvVarsAppRender() {
+//     $('#_python_envars_list_header').slideUp('fast');
+//     $('#_python_envars_list_container').html('');
+// }
+function addInitialEnvVar() {
+    uchip.slideToggle('#_filled_envars_python_form', '#_nofilled_envars_python_form', function () {
+        $('#_python_envars_list_container').html('');
+        newEnvVarApp();
+    });
+}
+function newEnvVarApp() {
+    $('#_python_envars_list_header').slideDown('fast');
+    let index = $('#_python_envars_list_container .row-app-form').length + 1;
+    let html_vars = envVarTemplateHTML(index);
+    $('#_python_envars_list_container').append(html_vars);
+}
+function envVarTemplateHTML(index, key, val) {
+    return '<div class="row row-app-form app-env-var-item" id="_python_apps_envar_' + index + '">' +
+        '<div class="col-md-5">' +
+        '<input type="text" value="' + (key === undefined ? '' : key) + '" class="form-control env-var-key">' +
+        '</div>' +
+        '<div class="col-md-5">' +
+        '<input type="text" value="' + (val === undefined ? '' : val) + '" class="form-control env-var-value"">' +
+        '</div>' +
+        '<div class="col-md-2 env-vars-btn-container">' +
+        '<button class="btn btn-danger" onclick="deleteEnvVarApp(this)"><i class="fa fa-trash"></i></button>' +
+        '<button class="btn btn-primary" onclick="newEnvVarApp(this)"><i class="fa fa-plus"></i></button>' +
+        '</div>' +
+        '</div>';
+}
+function renderpythonList() {
+    if (version_list.length > 0) {
+        let html_select = '';
+        version_list.forEach(function (version) {
+            html_select += '<option value="' + version.ver + '"' + (version.default === true ? ' selected' : '') + '>' + version.ver + '</option>';
+        });
+        $('#_python_app_form_python').html('<select id="_python_app_form_python_select" data-required="true" class="form-control python-req">' + html_select + '</select>');
+
+    } else {
+        let html_install_ver_first = '<span class="python-select-user-empty" onclick="installpythonVerFromAppForm()" id="_apps_form_install_python">' +
+            '<span>First install a python version</span>' +
+            '<input type="hidden" class="required-data" data-error-place="#_apps_form_install_python" value="">' +
+            '</span>';
+        $('#_python_app_form_python').html(html_install_ver_first);
+    }
+}
+function renderpythonAppList() {
+    let html_list = '';
+    if (app_list.length > 0) {
+        let html_content = '';
+        index = 1;
+        app_list.forEach(function (app) {
+            let status_btn = '<button id="_python_apps_status_btn_' + index + '" title="Stop application" data-status="running" onclick="pythonAppStatus(this, ' + index + ')" data-toggle="tooltip" data-placement="top" class="btn btn-danger btn-xs btn-status_main"><i class="fa fa-stop"></i></button>';
+            let status_class = 'text-running';
+            let btn_restart = '';
+            if (app.status != 'running') {
+                status_class = 'text-danger';
+                btn_restart = 'style="display:none"';
+                status_btn = '<button id="_python_apps_status_btn_' + index + '" title="Start application" data-status="stoped" onclick="pythonAppStatus(this, ' + index + ')" data-toggle="tooltip" data-placement="top" class="btn btn-primary btn-xs btn-status_main"><i class="fa fa-play"></i></button>';
+            }
+            html_content += '<tr class="app-tr-' + app.key + '" id="_python_apps_item_' + index + '" data-key="' + app.key + '" data-cwpkey="' + app.cwp_key + '">' +
+                '<td>' + app.name + '</td>' +
+                '<td>' + app.version + '</td>' +
+                '<td>' + app.path + '</td>' +
+                '<td>' + app.extra_info.port + 'x</td>' +
+                '<td class="status-app-container">' +
+                '<i class="fa fa-circle ' + status_class + '" aria-hidden="true"></i> ' +
+                '<span>' + app.status + '</span>' +
+                '</td>' +
+                '<td>' + app.mode + '</td>' +
+                '<td>' +
+                '<div class="python-apps-actions">' +
+                '<button title="{{langmod.LABpython99}}" data-toggle="tooltip" data-placement="top" onclick="editpythonApp(\'' + app.key + '\')" class="btn btn-success btn-xs"><i class="fa fa-cogs"></i></button>' +
+                status_btn +
+                '<button ' + btn_restart + ' id="_python_apps_restart_btn_' + index + '" onclick="restartApplication(this, ' + index + ')" title="Restart application" data-toggle="tooltip" data-placement="top" class="btn btn-default btn-xs btn-restart-app"><i class="fa fa-refresh"></i></button>' +
+                '<button class="btn btn-warning btn-xs" title="Delete application" data-toggle="tooltip" data-key="' + app.key + '" data-placement="top" onclick="confirmAppDeletion(this, \'' + app.name + '\',' + index + ')"><i class="fa fa-trash"></i></button>' +
+                '<button class="btn btn-default btn-xs" title="View application log" data-toggle="tooltip" data-placement="top" onclick="viewpythonAppLog(\'' + app.name + '\', \'' + app.key + '\')"><i class="fa fa-file-text-o"></i></button>' +
+                '</div>' +
+                '</td>' +
+                '</tr>';
+            index++;
+        });
+        html_list = '<table style="margin-bottom:" class="table python_apps_table table-striped table-bordered table-hover">' +
+            '<thead>' +
+            '<tr role="row">' +
+            '<th>App name</th>' +
+            '<th style="width:100px">Version</th>' +
+            '<th>Path</th>' +
+            '<th>Port</th>' +
+            '<th style="width:85px">Status</th>' +
+            '<th style="width:85px">Mode</th>' +
+            '<th style="width:160px">Action</th>' +
+            '</tr>' +
+            '</thead>' +
+            '<tbody id="contenttr">' +
+            html_content +
+            '</tbody>' +
+            '</table>';
+        $('#table_python_apps_container').html(html_list);
+        apps_table = $('.python_apps_table').DataTable();
+    } else {
+        html_list = '<div class="python-empty-list-version">' +
+            '<h4>{{langmod.LABpython129}}</h4>' +
+            '</div>';
+        $('#table_python_apps_container').html(html_list);
+    }
+    $('[data-toggle="tooltip"]').tooltip();
+}
+function pythonAppStatus(elem, index) {
+    let status = $(elem).data('status');
+    let action = 'stop';
+    let curr_ico = 'fa-stop';
+    let next_ico = 'fa-play';
+    let curr_btn = 'btn-primary';
+    let next_btn = 'btn-danger';
+    let next_status = 'stoped';
+    let next_title = '{{langmod.LABpython101}}';
+    let message = 'stoped';
+    if (status !== 'running') {
+        action = 'start';
+        next_ico = 'fa-stop';
+        curr_ico = 'fa-play';
+        next_btn = 'btn-primary';
+        curr_btn = 'btn-danger';
+        next_status = 'running';
+        next_title = '{{langmod.LABpython102}}';
+        message = 'started'
+    }
+    let tr_app = $('#_python_apps_item_' + index);
+    tr_app.addClass('deleting_tr');
+    tr_app.find('.btn').prop('disabled', true);
+    function resetTR() {
+        tr_app.removeClass('deleting_tr');
+        tr_app.find('.btn').prop('disabled', false);
+    }
+    let app_key = tr_app.data('key');
+    let cwp_key = tr_app.data('cwpkey');
+    uchip.handleButton(elem, curr_ico);
+    handleAppStatus(action + '&cwp_key=' + cwp_key + '&key=' + app_key, function (resp_data) {
+        if (action == 'stop' || (action == 'start' && resp_data.app_status === 'running')) {
+            $(elem).addClass(next_btn).removeClass(curr_btn);
+            $(elem).data('status', next_status);
+            $(elem).attr('title', next_title);
+            $(elem).attr('data-original-title', next_title);
+            updateStatusAppTr(app_key, resp_data.app_status);
+            noti_bubble('{{langmod.LABpython83}}', '{{langmod.LABpython103}} ' + message + ' {{langmod.LABpython104}}', 'success', true, false, '5500', true);
+            uchip.handleButton(elem, next_ico, true);
+        } else {
+            noti_bubble('{{langmod.LABpython82}}', '{{langmod.LABpython105}}', 'error', true, false, '3000', true);
+            uchip.handleButton(elem, curr_ico, true);
+        }
+        resetTR();
+    }, function () {
+        resetTR();
+        uchip.handleButton(elem, curr_ico, true);
+    });
+}
+function showpythonForm() {
+    $('#_python_form_title').text('{{langmod.LABpython95}}');
+    uchip.slideToggle('#python_form_window', '#python_app_list', function () {
+        $('#_python_app_form_type').val('new');
+    });
+}
+function cancelpythonForm() {
+    if ($('#_python_envars_list_container').is(':visible')) {
+        $('#_python_envvars_collapse').trigger('click');
+    }
+    uchip.slideToggle('#python_app_list', '#python_form_window', function () {
+        $('#python_url_selector_domain').val('');
+        uchip.validator('.python-req', true);
+        $('#python_url_selector_domain').trigger('change');
+        $('#_python_form_domain_selected_').val('');
+        $('#_filled_envars_python_form').hide();
+        $('#_python_envars_list_container').html('');
+        $('#_nofilled_envars_python_form').show();
+        // LEGACY
+        $('#_python_app_desc_name').val('');
+        $('#_python_app_mode').val('development');
+        $('#_python_app_start_file').val('');
+        $('#_python_app_uri').val('');
+        $('#python_app_quick_actions_container').hide();
+        let def_ver = version_list.find(function (version) {
+            return version.default === true;
+        });
+        $('#dirsel').text('/');
+        $('#python_app_quick_actions_container').removeClass('is-running');
+        $('#_python_envars_list_container').html('');
+        if (def_ver !== undefined) {
+            $('#_python_app_form_python_select').val(def_ver.ver);
+        }
+    });
+}
+function deleteEnvVarApp(elem) {
+    if ($('.app-env-var-item').length == 1) {
+        uchip.slideToggle('#_nofilled_envars_python_form', '#_filled_envars_python_form', function () {
+            $(elem).closest('.row-app-form').remove();
+            $('#_python_envars_list_container').html('');
+        });
+    } else {
+        $(elem).closest('.row-app-form').slideUp('fast', function () {
+            $(this).remove();
+        });
+    }
+}
+          
+function renderDomainSelect() {
+    // 1. Safety check: Ensure domain_list exists and contains data
+    if (typeof domain_list !== 'undefined' && domain_list.length > 0) {
+        
+        // 2. Generate the placeholder option
+        let html_options = '<option value="">{{langmod.LABpython119}}</option>';
+        
+        // 3. Loop through your domain list array
+        domain_list.forEach(function (dom) {
+            html_options += '<option value="' + dom.domain_label + '">' + dom.domain_label + '</option>';
+        });
+        
+        // 4. Build the native HTML select string with your original attributes
+        let html_select = '<select class="form-control python-req" data-required="true" id="python_url_selector_domain">' + 
+            html_options + 
+            '</select>';
+        
+        // 5. Inject the raw HTML into your container element
+        $('#python_url_selector_select').html(html_select);
+        
+        // 6. Native event listener: Update the hidden validation field instantly on change
+        $('#python_url_selector_domain').on('change', function () {
+            let selected_val = $(this).val();
+            $('#_python_form_domain_selected_').val(selected_val);
+        });
+
+    } else {
+        // 7. Robust fallback: Display an error string if no domains exist
+        let html_no_domains = '<span class="text-danger">' +
+            '<span>No domains found. Please configure a domain first.</span>' +
+            '<input type="hidden" class="required-data" value="">' +
+            '</span>';
+        $('#python_url_selector_select').html(html_no_domains);
+    }
+}
+         
+//function renderDomainSelect() {
+//    let html_select = '<select class="python-req" data-required="true" id="python_url_selector_domain">' +
+//        '<option value="">{{langmod.LABpython119}}</option>';
+//    // let found = false;
+//    domain_list.forEach(function (dom) {
+//        html_select += '<option value="' + dom.domain_label + '">' + dom.domain_label + '</option>';
+//    });
+//    html_select += '</select>';
+//    $('#python_url_selector_select').html(html_select);
+//    $("#python_url_selector_domain").select2({
+//        placeholder: "{{langmod.LABpython119}}",
+//        allowClear: true
+//    }).on('select2:select', function (e) {
+//        let data = e.params.data;
+//        $('#_python_form_domain_selected_').val(data.text);
+//    });
+//}
+function editpythonAppWindow(app_data) {
+    // renderDomainForApps(app_data.user);
+    $('#_python_form_domain_selected_').val(app_data.url);
+    $('#python_url_selector_domain').val(app_data.url);
+    $('#python_url_selector_domain').trigger('change');
+    $('#dirsel').text(app_data.path);
+    $('#_python_path_wrapper .python-select-user-empty').fadeOut('fast', function () {
+        $('#_python_path_selector_wrapper').fadeIn('fast');
+    });
+    $('#_python_app_desc_name').val(app_data.name);
+    $('#_python_app_mode').val(app_data.mode);
+    // $('#_python_app_uri').val(app_data.extra_info.uri === undefined ? '' : app_data.extra_info.uri);
+    // $('#_python_app_port').val(app_data.extra_info.port);
+
+    if (app_data.status === 'running') {
+        $('#python_app_quick_actions_container').addClass('is-running');
+    }
+    if (app_data.npm_install_running === true) {
+        uchip.handleButton('#_npm_install_btn_form', 'fa-angle-right');
+        // resetNPMInstallModal();
+        // $('#modal_npm_install_log').modal('show');
+        // npmInstallLogger(app_data.key);
+    }
+    $('#python_app_quick_actions_container').data('key', app_data.key);
+    $('#python_app_quick_actions_container').data('name', app_data.name);
+    $('#python_app_quick_actions_container').data('cwp-key', app_data.cwp_key);
+    $('#python_app_quick_actions_container').show();
+    $('#_python_app_form_python_select').val(app_data.version);
+    $('#_python_app_start_file').val(app_data.extra_info.startup_file);
+    renderEnvVars(app_data.extra_info.env_vars);
+    uchip.slideToggle('#python_form_window', '#python_loader_window');
+}
+function saveNewpythonApp() {
+    if (!uchip.validator('.required-data')) {
+        noti_bubble('{{langmod.LABpython92}}', '{{langmod.LABpython93}}', 'error', true, false, '3000', true);
+    } else {
+        let data_app = getAppDataFromForm();
+        let type_val = $('#_python_app_form_type').val();
+        let data_request = 'type=' + (type_val !== 'new' ? 'editing&key_id=' + type_val : 'new') + '&app=' + JSON.stringify(data_app);
+        $('#_python_apps_loader_title').text('{{langmod.LABpython94}}...');
+        slideToggle('#_python_apps_loader', '#_python_apps_newform_window', function () {
+            sendRequestSaveApp(data_request, function (resp_data) {
+                app_list = resp_data.list;
+                renderpythonAppList();
+                cancelFormpythonApp();
+            }, function () {
+                slideToggle('#_python_apps_newform_window', '#_python_apps_loader');
+            });
+        });
+    }
+}
+function getAppDataFromForm() {
+    let env_variables = [];
+    $('#_python_envars_list_container .app-env-var-item').each(function () {
+        let key = $(this).find('.env-var-key').val();
+        if (key !== '') {
+            env_variables.push({
+                key: key,
+                value: $(this).find('.env-var-value').val(),
+            });
+        }
+    });
+    return {
+        type: 'python',
+        version: $('#_python_app_form_python_select').val(),
+        name: $('#_python_app_desc_name').val(),
+        mode: $('#_python_app_mode').val(),
+        path: $('#dirsel').text(),
+        user: $("#python_user_selector_").val(),
+        url: $('#python_url_selector_domain').val(),
+        extra_info: {
+            startup_file: $('#_python_app_start_file').val(),
+            uri: $('#_python_app_uri').val(),
+            port: $('#_python_app_port').val(),
+            env_vars: env_variables
+        }
+    }
+}
+function renderEnvVars(env_vars) {
+    let html_vars = '';
+    if (env_vars === undefined || env_vars.length < 1) {
+        $('#_filled_envars_python_form').hide();
+        $('#_nofilled_envars_python_form').show();
+        $('#_python_envars_list_container').html('');
+    } else {
+        $('#_python_envvars_collapse').trigger('click');
+        let index = 1;
+        env_vars.forEach(function (env_var) {
+            // console.log(`${property}: ${env_vars[property]}`);
+            html_vars += envVarTemplateHTML(index, env_var.key, env_var.value);
+            index++;
+        });
+        $('#_python_envars_list_container').html(html_vars);
+        $('#_nofilled_envars_python_form').hide();
+        $('#_filled_envars_python_form').show();
+        // if(!$('#_python_envars_list_container').is(':visible')){
+        //     $('#_python_envvars_collapse').trigger('click');
+        // }
+    }
+}
+function editpythonApp(app_key) {
+    $('#_python_apps_loader_title').text('Loading application info, please wait...');
+    $('#_python_app_form_type').val(app_key);
+    uchip.slideToggle('#python_loader_window', '#python_app_list', function () {
+        loadpythonAppInfo(app_key, function (resp_data) {
+            $('#_python_form_title').text('{{langmod.LABpython99}}');
+            editpythonAppWindow(resp_data.info);
+        }, function () {
+            slideToggle('#_python_apps_list_container', '#_python_apps_loader');
+        });
+    });
+
+}
+function pythonAppViewLogInForm() {
+    let key = $('#python_app_quick_actions_container').data('key');
+    let name = $('#python_app_quick_actions_container').data('name');
+    viewpythonAppLog(name, key);
+}
+function viewpythonAppLog(name, key) {
+    $('#_python_app_logger_lines_qty').val(20);
+    $('#_python_app_logger_refresh_btn').data('key', key);
+    $('#modal_python_app_log_title').text(name + ' log');
+    $('#python_app_log_loader').show();
+    $('#python_app_log_wrapper').hide();
+    $('#modal_python_app_log').modal('show');
+    requestAppLog(key, 20, function (resp) {
+        $('#python_app_log_container').html(resp.log.map(function (log_line) {
+            return '<p>' + log_line + '</p>';
+        }).join(''));
+        $('#python_app_log_loader').fadeOut('fast', function () {
+            $('#python_app_log_wrapper').fadeIn('fast', function () {
+                $("#python_app_log_container p").last().attr("tabindex", -1).focus();
+            });
+        });
+    }, function () {
+        $('#modal_python_app_log').modal('hide');
+    });
+}
+function refeshpythonAppLog(elem) {
+    $('#python_app_log_wrapper').fadeOut('fast', function () {
+        $('#python_app_log_loader').fadeIn('fast');
+        let key = $(elem).data('key');
+        let lines = $('#_python_app_logger_lines_qty').val();
+        requestAppLog(key, lines, function (resp) {
+            $('#python_app_log_container').html(resp.log.map(function (log_line) {
+                return '<p>' + log_line + '</p>';
+            }).join(''));
+            $('#python_app_log_loader').fadeOut('fast', function () {
+                $('#python_app_log_wrapper').fadeIn('fast');
+            });
+        }, function () {
+            $('#modal_python_app_log').modal('hide');
+        });
+    });
+}
+
+function confirmAppDeletion(elem, app_name, index) {
+    $('#confirm_app_delete_name').text(app_name)
+    $('#_python_app_confirm_del_btn').unbind('click').click(function () {
+        let tr_delete = $('#_python_apps_item_' + index);
+        tr_delete.addClass('deleting_tr');
+        tr_delete.find('.btn').prop('disabled', true);
+        function resetTR() {
+            tr_delete.removeClass('deleting_tr');
+            tr_delete.find('.btn').prop('disabled', false);
+        }
+        uchip.handleButton(elem, 'fa-trash');
+        $('#modal_app_delete_confirm').modal('hide');
+        let key = $(elem).data('key');
+        sendDeleteApplication(key, function () {
+            tr_delete.slideUp('fast', function () {
+                apps_table.row(this).remove().draw();
+            });
+            app_list.splice(index - 1, 1);
+            calculateQuota();
+            resetTR();
+        }, function () {
+            resetTR();
+            uchip.handleButton(elem, 'fa-trash', true);
+        });
+    });
+    $('#modal_app_delete_confirm').modal('show');
+}
+function sendDeleteApplication(app_key, success, cleaner) {
+    uchip.call('module=python_manager&acc=delete_app', {
+        data: 'key_id=' + app_key,
+        callback: function (response) {
+            if (response.result == 'success') {
+                success(response);
+            } else { 
+                let message_error = '{{langmod.LABpython81}}';
+                noti_bubble('{{langmod.LABpython82}}', message_error, 'error', true, false, '3000', true);
+                cleaner();
+            }
+        }
+    });
+}
+function loadpythonAppInfo(app_key, success, cleaner) {
+    uchip.call('module=python_manager&acc=python_app_info', {
+        data: 'key_id=' + app_key,
+        callback: function (response) {
+            if (response.result == 'success') {
+                success(response);
+            } else {
+                let message_error = '{{langmod.LABpython81}}';
+                noti_bubble('{{langmod.LABpython82}}', message_error, 'error', true, false, '3000', true);
+                cleaner();
+            }
+        }
+    });
+}
+function requestAppLog(key, lines, success, cleaner) {
+    uchip.call('module=python_manager&acc=get_app_log', {
+        data: 'key=' + key + '&lines=' + lines,
+        callback: function (response) {
+            if (response.result == 'success') {
+                success(response);
+            } else {
+                let message_error = '{{langmod.LABpython81}}';
+                if (response.hasOwnProperty('code')) {
+                    if (response.code == 1) {
+                        message_error = '{{langmod.LABpython116}}';
+                    }
+                }
+                noti_bubble('{{langmod.LABpython82}}', message_error, 'error', true, false, '3000', true);
+                cleaner();
+            }
+        }
+    });
+}
+{% include("/js/modules/python_manager/file_explorer.js.twig") %}
+{% include("/js/modules/python_manager/python_engine.js.twig") %}
+{% include("/js/modules/python_manager/apps_status.js.twig") %}
+{% include("/js/modules/python_manager/apps_save_update.js.twig") %}
