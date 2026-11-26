@@ -6,7 +6,7 @@ Place screenshots here to demonstrate the custom CWP web terminal and, later, an
 
 - `web-terminal-user-panel.png` — terminal entry point in the CWP user panel.
 - `web-terminal-session.png` — terminal running inside a test user's jailed environment.
-- `jailkit-enabled-account.png` — relevant administrator setting, with private information redacted.
+- `jailkit-disabled-account.png` — relevant administrator setting, with private information redacted.
 - `python-manager-mockup.png` — proposed Python application management interface, clearly labelled as a mockup if it is not implemented.
 
 ## Before committing screenshots
