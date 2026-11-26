@@ -1,0 +1,574 @@
+<style>
+    #_python_main_table{
+        display: none;
+    }
+    .python-info-heading h4{
+        margin-top: 0px;
+        font-size: 1.6rem;
+        padding: 12px !important;
+    }
+    #_python_main_col .python-panel-body{
+        padding: 5px 0px 0px;
+    }
+    .python-heading{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #e6e6e6;
+    }
+    .python-td-actions{
+        width: 100%;
+        display: flex;
+        justify-content: space-evenly;
+    }
+    .python-modal-title{    
+        font-size: 1.8rem;
+    }
+    #_pyenv_install_version_list,
+    .hide-in-modal{
+        display: none;
+    }
+    #modal_python_app_log .action-loader,
+    #modal_pyenv_install_log .action-loader,
+    #modal_pyenv_install .action-loader{
+        flex-direction: column;
+    }
+    #modal_pyenv_install .action-loader h5{
+        font-size: 1.6rem;
+    }
+    .action-loader{
+        height: 40vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .action-loader .fa{
+        color: #3399cc;
+        font-size: 4rem;
+    }
+    #modal_pyenv_install .modal-body{
+        padding: 10px 20px 0px 20px;
+    }
+    .python-ul-install{
+        list-style: none;
+        padding-left: 0px;
+    }
+    .python-ul-install li{
+        padding: 10px 0px;
+        border-bottom: 1px solid #eeeeee;
+        padding-left:10px;
+    }
+    #modal_pyenv_install .checkbox-custom{
+        margin-top:0px;
+    }
+    .python-ul-install li:nth-child(odd){
+        background-color: #f3f3f3;
+    }
+    .python-ul-install li:hover{
+        background-color: #dcdcdc;
+    }
+    .python-ul-install-wrapper{
+        max-height: 40vh;
+        overflow: auto;
+    }
+    .modal-installer-separator{
+        padding: 5px 10px 10px;
+        border-bottom: 1px solid #c4c4c4;
+    }
+    .modal-installer-separator2{
+        padding: 12px 10px;
+        border-top: 1px solid #e8e8e8;
+    }
+    #_python_install_label{
+        font-weight: bold;
+    }
+    #_pip_command_app_log_container_,
+    #_pip_install_log_container_log,
+    #_pip_install_log_container_log,
+    #python_app_log_container,
+    #_pyenv_install_log_container{
+        height: 40vh;
+        overflow: auto;
+        background-color: #333;
+        color: #fff;
+        padding: 5px;
+    }
+    #python_app_log_container p,
+    #_pip_install_log_container_log p,
+    #_pyenv_install_log_container p{
+        margin-bottom: 0px;
+    }
+    #modal_pyenv_install_log .modal-body{
+        padding: 2px;
+    }
+    #modal_python_app_log .modal-body{
+        padding: 10px 20px 20px;
+    }
+    .vertical-alignment-helper {
+        display: flex;
+        height: 100%;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+    }
+    .vertical-align-center {
+        margin: 0px !important;
+        position: inherit !important;
+    }
+    .python-loader {
+        position: relative;
+        width: 100%;
+        height: 12px;
+        background-color: #1e84c6;
+        border-radius: 50px;
+    }
+    .python-loader-bar {
+        content: "";
+        display: inline;
+        position: absolute;
+        width: 0;
+        height: 100%;
+        left: 50%;
+        text-align: center;
+        border-radius: 50px;
+    }
+    .python-loader-bar:nth-child(1) {
+        background-color: #1bb393;
+        -webkit-animation: scanning_animation 3s linear infinite;
+        animation: scanning_animation 3s linear infinite;
+    }
+    .python-loader-bar:nth-child(2) {
+        background-color: #1e84c6;
+        -webkit-animation: scanning_animation 3s linear 1s infinite;
+        animation: scanning_animation 3s linear 1s infinite;
+    }
+    .python-loader-bar:nth-child(3) {
+        background-color: #f8ac58;
+        -webkit-animation: scanning_animation 3s linear 2s infinite;
+        animation: scanning_animation 3s linear 2s infinite;
+    }
+    @-webkit-keyframes scanning_animation {
+        from {left: 50%; width: 0;z-index:100;}
+        33.3333% {left: 0; width: 100%;z-index: 10;}
+        to {left: 0; width: 100%;}
+    }
+    @keyframes scanning_animation {
+        from {left: 50%; width: 0;z-index:100;}
+        33.3333% {left: 0; width: 100%;z-index: 10;}
+        to {left: 0; width: 100%;}
+    }
+    /* #_python_installing_log_loader{
+        width: 15vw;
+        display: flex;
+    } */
+    #_python_installing_log_loader small{
+        color: #3b81bd;
+        font-size: 1.3rem;
+        font-weight: bold;
+        margin-left: 1rem;
+    }
+    .deleting_tr{
+        background-color: #f5f5f566 !important;
+        color: #b7b7b7;
+    }
+    #_python_main_table_wrapper .dataTables_wrapper .col-sm-12{
+        padding: 0px;
+    }
+    #_python_pyenv_not_installed{
+        max-width: 1000px;
+    }
+    .python-panel-heading{
+        padding: 15px !important;
+    }
+    .python-panel-heading h5,
+    .python-panel-heading h4{
+        padding: 0px !important;
+        margin: 0px !important;
+        min-height: auto !important;
+    }
+    .python-title-not-installed{
+        display: flex;
+        align-items: center;
+    }
+    .python-title-not-installed span{
+        margin-left: 5px!important;
+    }
+    .python-title-not-installed span{
+        padding: 5px 7px !important;
+    }
+    .python-title-not-installed span i{
+        margin:0px !important;
+    }
+    #_python_apps_list_loader{
+        flex-direction: column;
+        height: 30vh;
+    }
+    #_python_apps_newform_window,
+    #_python_apps_loader,
+    #_python_apps_edit_window,
+    #_python_apps_list_wrapper{
+        display: none;
+    }
+   .python-apps-actions{
+        display: flex;
+        width: 100%;
+        justify-content: center;;
+    }
+    .python-apps-actions .fa{
+        margin: 0px;
+    }
+    .python-apps-actions .btn{
+        margin-right: 5px;
+    }
+    #_python_apps_newform_wrapper{
+        display: flex;
+        justify-content: center;
+    }
+    #_python_apps_newform_wrapper .python-apps-newform{
+        width: 100%;
+        max-width: 800px;
+    }
+    .row-app-form{
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    .row-app-form label{
+        margin: 0px;
+    }
+    .row-app-form small{
+        margin: 0px;
+        /* color: lemonchiffon; */
+        display: block;
+        color: #777777;
+        font-size: 1.2rem;
+    }
+    .python-url-selector{
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .python-url-selector-separator{
+        font-size: 1.6rem;
+        margin: auto 2px;
+    }
+    .python-app-path-selector{
+        display: flex;
+    }
+    #python_url_selector_select{
+        width: 45%;
+    }
+    .python-app-port-info span{
+        font-size: 1.1rem;
+    }
+    .python-app-port-info .fa-circle{
+        color: #5f9cd1;
+    }
+     .python-url-selector-input input{
+        width: 65px;
+    }
+    /*.python-url-selector-input label{
+        margin: 0px 10px;
+    } */
+    .python-app-port-info{
+        margin-bottom: -1px;
+        padding-right: 12px;
+    }
+    .python-select-user-empty{
+        border: 1px solid #cecdcd;
+        padding: 6px 12px;
+        border-radius: 2px;
+    }
+    #_python_path_selector_wrapper{
+        display: none;
+    }
+    .python-sidebar-info-p{
+        border-bottom: 1px solid #e6e6e6;
+        padding-bottom: 1rem;
+    }
+    #_pyenv_uninstall_all_loader{
+        display: none;
+    }
+    #_pyenv_uninstall_all_loader .action-loader{
+        flex-direction: column;
+    }
+    #_apps_form_install_python{
+        display:inline-block;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .python-url-selector-input{
+        padding-left: 0px;
+        display: flex;
+        /* padding: 0px 10px; */
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    #python_url_selector_select .select2-container{
+        width: 100%;
+    }
+    .dir-sel-btn {
+        display: flex;
+        align-items: center;
+        color: inherit;
+        background: white;
+        border: 1px solid #e7eaec;
+        height: 3.2rem;
+        width: auto;
+    }
+    #modal_file_explorer .modal-body{
+        height: 60vh;
+        overflow: auto;
+        padding: 15px 5px;
+    }
+    #modal_file_explorer .modal-body{
+        max-height:70vh;
+        min-height:40vh;
+        overflow:auto;
+    }
+    #modal_file_explorer .dir-item:nth-child(even){
+        background-color:#f3f3f3;
+    }
+    #modal_file_explorer .dir-item:hover{
+        background-color:#cccccc;
+        cursor:pointer;
+        color: #333;
+    }
+    #modal_file_explorer .dir-item{
+        padding: 5px;
+    }
+    .dir-item .fa{
+        margin-right:5px;
+    }
+    .directory-selector-btn{
+        display:flex;
+    }
+    .dir-sel-btn .fa{
+        font-size: 2rem;
+        margin-right: 5px;
+    }
+    .dir-sel-btn{
+        display: flex;
+        align-items: center;
+    }
+    .python-footer{
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin-top: 10px;
+        padding-top: 5px;
+        border-top: 1px solid #e6e6e6;
+    }
+    #dirsel{
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        /* border: 1px solid #999; */
+        direction: rtl;
+        text-align: left;
+        line-height: 1.5rem;
+        padding: 0px;
+        display: inline-block;
+        margin-bottom: 0px;
+    }
+    #dir_list{
+        padding-bottom: 10px;
+    }
+    #confirm_app_delete_name{
+        font-size: 2rem;
+    }
+    .row-app-form select{
+        width: auto;
+    }
+    .row-app-form .btn .fa{
+        margin: 0px !important;
+    }
+    #_python_accordion_apps .panel-collapse{
+        padding: 10px 15px 0px;
+    }
+    #_python_accordion_apps{
+        margin-bottom: 10px;
+    }
+    #_python_collapse_env_settings{
+        padding-bottom: 0px;
+    }
+    .env-vars-btn-container{
+        display: flex;
+        justify-content: space-between;
+        padding: 0px 2.5rem;
+    }
+    /* #_python_envars_list_container .row-app-form:first-child .env-vars-btn-container{
+        justify-content: flex-end;
+    } */
+    /* #_python_envars_list_container .row-app-form:first-child .btn-danger{
+        display: none;
+    } */
+    .python-empty-env-vars{
+        display: flex;
+        height: 5vh;
+        align-items: center;
+        justify-content: center;
+    }
+    .python-empty-list-version{
+        height: 20vh;
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .python-versions-all-installed{
+        display: flex;
+        height: 25vh;
+        justify-content: center;
+        align-items: center;
+    }
+    #_python_ver_path_copy{
+        position: fixed;
+        left: -50vw;
+        display: none;
+    }
+    .python-default-label{
+        display: none;
+    }
+    .python-ver-item-tr.ver-default .python-default-label{
+        display: inherit;
+    }
+    .python-set-default-label .fa{
+        color: #ffffff;
+        margin: 0px;
+    }
+    .python-set-default-label{
+        background-color: #bcd1e4;
+        background-image: none !important;
+        border-color: #a5b5c5 !important;
+        color: #ffffff;
+        cursor: pointer;
+    }
+    .python-ver-overable-fixed,
+    .python-set-default-label.python-ver-overable:hover{
+        background-image: linear-gradient(to bottom, #3399cc 0%, #1e86ba 100%) !important;
+        border-color: #17668e !important;
+        color: #ffffff !important;
+    }
+    .python-ver-item-tr.ver-default .python-set-default-label{
+        display: none;
+    }
+    .tooltip-inner {
+        max-width: none;
+        white-space: nowrap;
+    }
+    .required-asterisk{
+        color: #d14844 !important;
+        display: inline-block !important;
+        position: relative;
+        top: 2px;
+    }
+    .panel:hover {
+        box-shadow:initial;
+        transition:none;
+    }
+    #_python_apps_newform_wrapper .python-heading,
+    #_python_apps_newform_wrapper .python-footer{
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .error-field{
+        border-color: lightcoral !important;
+        transition: all ease-in;
+        transition-duration: 100ms;
+    }
+    #python_installed_tab .panel-collapse{
+        padding: 10px 20px;
+    }
+    #python_app_quick_actions_container{
+        display: none;
+        margin-bottom: 10px;
+        margin-left: 20px;
+    }
+    #python_app_quick_actions_container.is-running .btn-success,
+    #python_app_quick_actions_container .btn-danger,
+    #python_app_quick_actions_container .btn-default{
+        display: none;
+    }
+    #python_app_quick_actions_container.is-running .btn-danger,
+    #python_app_quick_actions_container.is-running .btn-default{
+        display: initial;
+    }
+    #python_app_quick_actions_container .btn{
+        margin-right: 10px;
+    }
+    #_pip_install_log_container{
+        display: none;
+    }
+    #modal_pip_install_log .modal-body{
+        padding: 0px;
+    }
+    #_pip_install_log_loading{
+        background-color: khaki;
+    } 
+    .portrange-container{
+        display: flex;
+        align-items: center;
+    }
+    .portrange-container input{
+        margin: 5px;
+        width: 7rem;
+    }
+    .python-app-loger-controls{
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid #e8e8e8;
+        padding-bottom: 10px;
+    }
+    .python-app-loger-controls select{
+        width: 70px;
+        margin: auto 1rem;
+    }
+    .python-app-loger-controls .btn{
+        margin-left: 1rem;
+    }
+    #_python_app_form_user .select2-container{
+        width: 200px;
+    }
+    .btn-console{
+        background-image: linear-gradient(to bottom, #777777 0%, #333333 100%) !important;
+    }
+    .btn-console:hover{
+        background-color: #777777 !important;
+    }
+    .btn-console i{
+            color: #fafafa !important;
+    }
+    #_modal_pip_command_app .modal-body{
+        padding:0px !important;
+    }
+    #_pip_command_app_controls_container_ .form-group{
+        margin-bottom: 0px !important;
+        width: 40rem;
+        margin-right: 10px;
+    }
+    #_pip_command_app_controls_container_{
+        padding: 10px 20px;
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: flex-end;
+    }
+    #_modal_pip_command_app .modal-dialog{
+        width: 80vw;
+        max-width:900px;
+    }
+    #_modal_command_prevent_close_wrapper_,
+    #_pip_command_app_log_loading{
+        display:none;
+    }
+    #_modal_command_prevent_close_{
+        display:flex;
+        justify-content: flex-end;
+    }
+    #_modal_command_prevent_close_ h5{
+        margin-right: 10px;
+    }
+</style>
