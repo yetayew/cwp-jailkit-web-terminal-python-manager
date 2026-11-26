@@ -1,0 +1,24 @@
+# /etc/systemd/system/cwp-python-manager.service
+[Unit]
+Description=CWP Python App Manager
+After=network.target
+
+[Service]
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/cwpsrv/python/python_manager.py
+Restart=always
+RestartSec=2
+User=root
+
+# -----------------------
+# Resource limits
+# -----------------------
+LimitNOFILE=1000
+LimitNPROC=200
+MemoryMax=1G
+CPUQuota=10%
+
+
+[Install]
+WantedBy=multi-user.target
