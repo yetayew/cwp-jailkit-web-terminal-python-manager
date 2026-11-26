@@ -1,0 +1,2 @@
+0,30 * * * * ls /root/.pyenv/versions | sort -V | awk '{print "{\"ver\":\""$1"\"}"}' | paste -sd, - | sed 's/^/[/' | sed 's/$/]/' > /usr/local/cwpsrv/var/services/users/python_versions.json
+0,30 * * * * grep -R "root /home/" /etc/nginx/conf.d/vhosts/ > /usr/local/cwpsrv/var/services/users/domainList
