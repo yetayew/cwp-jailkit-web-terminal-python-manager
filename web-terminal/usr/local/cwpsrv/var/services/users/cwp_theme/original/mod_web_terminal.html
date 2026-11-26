@@ -1,1 +1,1727 @@
+<style>
+/* =========================================================
+   ZCLOUD MAC TERMINAL
+   ========================================================= */
 
+#terminalContainer {
+    width: 100%;
+    max-width: 1500px;
+    margin: 25px auto;
+    padding: 0 18px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   TERMINAL WINDOW
+   ========================================================= */
+
+.zcloud-terminal-window {
+    width: 100%;
+    height: 78vh;
+    min-height: 650px;
+
+    background: #0d0d0f;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    border: 1px solid rgba(255,255,255,0.10);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.50),
+        0 10px 30px rgba(0,0,0,0.35);
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   MAC TITLE BAR
+   ========================================================= */
+
+.zcloud-terminal-titlebar {
+    height: 52px;
+    min-height: 52px;
+
+    flex-shrink: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #3b3b3d,
+            #29292b
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    position: relative;
+
+    user-select: none;
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.08);
+}
+
+
+/* =========================================================
+   MAC TRAFFIC LIGHTS
+   ========================================================= */
+
+.zcloud-traffic-lights {
+    display: flex;
+
+    gap: 9px;
+
+    margin-left: 18px;
+}
+
+.zcloud-light {
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition:
+        transform 0.15s ease,
+        filter 0.15s ease;
+}
+
+.zcloud-light:hover {
+    transform: scale(1.12);
+
+    filter: brightness(1.15);
+}
+
+.zcloud-red {
+    background: #ff5f57;
+}
+
+.zcloud-yellow {
+    background: #febc2e;
+}
+
+.zcloud-green {
+    background: #28c840;
+}
+
+
+/* =========================================================
+   TERMINAL TITLE
+   ========================================================= */
+
+.zcloud-terminal-title {
+    position: absolute;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #e5e5e5;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    letter-spacing: 0.1px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   TERMINAL CONTROLS
+   ========================================================= */
+
+.zcloud-terminal-controls {
+    position: absolute;
+
+    right: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+.zcloud-terminal-button {
+    width: 31px;
+    height: 30px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #aaa;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 15px;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+.zcloud-terminal-button:hover {
+    background: rgba(255,255,255,0.10);
+
+    color: white;
+}
+
+
+/* =========================================================
+   CONNECTION STATUS
+   ========================================================= */
+
+.zcloud-terminal-status {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    margin-right: 5px;
+
+    color: #aaa;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Text",
+        sans-serif;
+
+    font-size: 11px;
+}
+
+
+.zcloud-status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #febc2e;
+
+    box-shadow:
+        0 0 7px rgba(254,188,46,0.7);
+}
+
+
+.zcloud-status-dot.connected {
+    background: #28c840;
+
+    box-shadow:
+        0 0 8px rgba(40,200,64,0.8);
+}
+
+
+.zcloud-status-dot.disconnected {
+    background: #ff5f57;
+
+    box-shadow:
+        0 0 8px rgba(255,95,87,0.8);
+}
+
+
+/* =========================================================
+   TERMINAL BODY
+   ========================================================= */
+
+#zcloudTerminal {
+    flex: 1;
+
+    min-height: 0;
+
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(255,255,255,0.025),
+            transparent 40%
+        ),
+        #0d0d0f;
+
+    padding: 18px 20px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   ZERGAW CLOUD WATERMARK
+   ========================================================= */
+
+#zcloudTerminal::before {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: min(520px, 42vw);
+    height: min(520px, 42vw);
+
+    transform:
+        translate(-50%, -50%);
+
+    background-image:
+        url("https://host.zergaw.com/public/branding/cropped-blue-ZERGAW-CLOUD-logo.png");
+
+    background-repeat: no-repeat;
+
+    background-position: center;
+
+    background-size: contain;
+
+    opacity: 0.45;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    z-index: 0;
+
+    filter:
+        drop-shadow(
+            0 0 20px rgba(0,132,255,0.30)
+        );
+}
+
+
+/* =========================================================
+   WATERMARK GLOW
+   ========================================================= */
+
+#zcloudTerminal::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: min(700px, 55vw);
+    height: min(700px, 55vw);
+
+    transform:
+        translate(-50%, -50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,132,255,0.045) 0%,
+            rgba(0,132,255,0.018) 35%,
+            transparent 70%
+        );
+
+    pointer-events: none;
+
+    user-select: none;
+
+    z-index: 1;
+}
+
+
+/* =========================================================
+   XTERM CONTAINER
+   ========================================================= */
+
+#zcloudTerminal .xterm {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: transparent !important;
+}
+
+
+/* =========================================================
+   XTERM SCREEN
+   ========================================================= */
+
+#zcloudTerminal .xterm-screen {
+    position: relative;
+
+    z-index: 3;
+
+    background: transparent !important;
+}
+
+
+/* =========================================================
+   XTERM VIEWPORT
+   ========================================================= */
+
+#zcloudTerminal .xterm-viewport {
+    background: transparent !important;
+
+    scrollbar-width: thin;
+
+    z-index: 3;
+}
+
+
+/* =========================================================
+   XTERM TEXT LAYER
+   ========================================================= */
+
+#zcloudTerminal .xterm-screen canvas {
+    background: transparent !important;
+
+    position: relative;
+
+    z-index: 3;
+}
+
+
+/* =========================================================
+   XTERM SELECTION
+   ========================================================= */
+
+#zcloudTerminal .xterm-selection {
+    background:
+        rgba(255,255,255,0.20) !important;
+}
+
+
+/* =========================================================
+   CURSOR
+   ========================================================= */
+
+#zcloudTerminal .xterm-cursor-layer {
+    z-index: 5;
+}
+
+
+/* =========================================================
+   MAC SCROLLBAR
+   ========================================================= */
+
+#zcloudTerminal .xterm-viewport::-webkit-scrollbar {
+    width: 9px;
+}
+
+#zcloudTerminal .xterm-viewport::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#zcloudTerminal .xterm-viewport::-webkit-scrollbar-thumb {
+    background:
+        rgba(255,255,255,0.16);
+
+    border-radius: 10px;
+
+    border: 2px solid transparent;
+
+    background-clip: padding-box;
+}
+
+#zcloudTerminal .xterm-viewport::-webkit-scrollbar-thumb:hover {
+    background:
+        rgba(255,255,255,0.28);
+
+    border: 2px solid transparent;
+
+    background-clip: padding-box;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    #terminalContainer {
+        margin: 10px auto;
+
+        padding: 0 7px;
+    }
+
+
+    .zcloud-terminal-window {
+        height: calc(100vh - 70px);
+
+        min-height: 500px;
+
+        border-radius: 10px;
+    }
+
+
+    .zcloud-terminal-title {
+        font-size: 12px;
+    }
+
+
+    .zcloud-terminal-status {
+        display: none;
+    }
+
+
+    .zcloud-terminal-controls {
+        right: 8px;
+    }
+
+
+    #zcloudTerminal {
+        padding: 12px;
+    }
+
+
+    #zcloudTerminal::before {
+
+        width: 320px;
+
+        height: 320px;
+
+        opacity: 0.12;
+    }
+
+
+    #zcloudTerminal::after {
+
+        width: 390px;
+
+        height: 390px;
+    }
+}
+
+
+/* =========================================================
+   FULLSCREEN
+   ========================================================= */
+
+.zcloud-terminal-window.fullscreen {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100vw;
+
+    height: 100vh;
+
+    min-height: 0;
+
+    max-width: none;
+
+    margin: 0;
+
+    border-radius: 0;
+
+    z-index: 999999;
+}
+
+
+/* =========================================================
+   MINIMIZED
+   ========================================================= */
+
+.zcloud-terminal-window.zcloud-terminal-minimized {
+
+    height: 52px !important;
+
+    min-height: 52px;
+}
+
+
+.zcloud-terminal-window.zcloud-terminal-minimized
+#zcloudTerminal {
+
+    display: none;
+}
+
+</style>
+
+
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css"
+>
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js"></script>
+
+
+<div id="terminalContainer">
+
+    <div
+        class="zcloud-terminal-window"
+        id="zcloudTerminalWindow"
+    >
+
+        <!-- =================================================
+             TITLE BAR
+             ================================================= -->
+
+        <div class="zcloud-terminal-titlebar">
+
+            <div class="zcloud-traffic-lights">
+
+                <div
+                    class="zcloud-light zcloud-red"
+                    id="terminalClose"
+                    title="Close"
+                ></div>
+
+                <div
+                    class="zcloud-light zcloud-yellow"
+                    id="terminalMinimize"
+                    title="Minimize"
+                ></div>
+
+                <div
+                    class="zcloud-light zcloud-green"
+                    id="terminalFullscreen"
+                    title="Fullscreen"
+                ></div>
+
+            </div>
+
+
+            <div class="zcloud-terminal-title">
+
+                zcloud — Terminal
+
+            </div>
+
+
+            <div class="zcloud-terminal-controls">
+
+                <div class="zcloud-terminal-status">
+
+                    <span
+                        class="zcloud-status-dot"
+                        id="terminalStatusDot"
+                    ></span>
+
+                    <span id="terminalStatus">
+                        Connecting...
+                    </span>
+
+                </div>
+
+
+                <button
+                    class="zcloud-terminal-button"
+                    id="terminalClear"
+                    title="Clear terminal"
+                >
+                    ⌫
+                </button>
+
+
+                <button
+                    class="zcloud-terminal-button"
+                    id="terminalFullscreenButton"
+                    title="Fullscreen"
+                >
+                    ⛶
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             TERMINAL
+             ================================================= -->
+
+        <div id="zcloudTerminal"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+(function () {
+
+    'use strict';
+
+    /* =====================================================
+       ZCLOUD MAC TERMINAL
+       ===================================================== */
+
+    console.log('========================================');
+    console.log('ZCLOUD MAC TERMINAL START');
+    console.log('========================================');
+
+
+    /* =====================================================
+       AUTH
+       ===================================================== */
+
+    if (!window.terminalAuth) {
+
+        console.error('❌ terminalAuth missing');
+
+        return;
+    }
+
+
+    const terminalSecret =
+        window.terminalAuth.secret;
+
+    if (
+        typeof terminalSecret !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(terminalSecret)
+    ) {
+        console.error('Terminal authentication ticket missing or invalid');
+        return;
+    }
+
+
+    /* =====================================================
+       ELEMENTS
+       ===================================================== */
+
+    const terminalElement =
+        document.getElementById(
+            'zcloudTerminal'
+        );
+
+
+    const terminalWindow =
+        document.getElementById(
+            'zcloudTerminalWindow'
+        );
+
+
+    const statusText =
+        document.getElementById(
+            'terminalStatus'
+        );
+
+
+    const statusDot =
+        document.getElementById(
+            'terminalStatusDot'
+        );
+
+
+    if (!terminalElement) {
+
+        console.error(
+            '❌ Terminal element not found'
+        );
+
+        return;
+    }
+
+
+    /* =====================================================
+       STATUS
+       ===================================================== */
+
+    function setStatus(
+        text,
+        state
+    ) {
+
+        if (statusText) {
+
+            statusText.textContent =
+                text;
+
+        }
+
+
+        if (statusDot) {
+
+            statusDot.classList.remove(
+                'connected',
+                'disconnected'
+            );
+
+
+            if (state) {
+
+                statusDot.classList.add(
+                    state
+                );
+
+            }
+
+        }
+
+    }
+
+
+    /* =====================================================
+       XTERM
+       ===================================================== */
+
+    const terminal =
+        new Terminal({
+
+            cursorBlink: true,
+
+            convertEol: false,
+
+            scrollback: 5000,
+
+            fontSize: 14,
+
+            fontFamily:
+                'Menlo, Monaco, "SFMono-Regular", Consolas, "Liberation Mono", monospace',
+
+            allowTransparency: true,
+
+            theme: {
+
+                background: '#101010',
+
+                foreground: '#f5f5f5',
+
+                cursor: '#ffffff',
+
+                cursorAccent: '#101010',
+
+                selectionBackground:
+                    'rgba(255,255,255,0.25)',
+
+                black: '#000000',
+
+                red: '#ff5f57',
+
+                green: '#28c840',
+
+                yellow: '#febc2e',
+
+                blue: '#0a84ff',
+
+                magenta: '#bf5af2',
+
+                cyan: '#64d2ff',
+
+                white: '#f5f5f5'
+
+            }
+
+        });
+
+
+    /* =====================================================
+       FIT ADDON
+       ===================================================== */
+
+    const fitAddon =
+        new FitAddon.FitAddon();
+
+
+    terminal.loadAddon(
+        fitAddon
+    );
+
+
+    /* =====================================================
+       OPEN XTERM
+       ===================================================== */
+
+    terminal.open(
+        terminalElement
+    );
+
+
+    /*
+     * IMPORTANT:
+     *
+     * terminal.open() must ONLY happen once.
+     */
+
+
+    console.log(
+        '✅ XTERM OPENED'
+    );
+
+
+    /* =====================================================
+       INITIAL FIT
+       ===================================================== */
+
+    function fitTerminal() {
+
+        try {
+
+            fitAddon.fit();
+
+            console.log(
+                '📐 Terminal size:',
+                terminal.cols,
+                'x',
+                terminal.rows
+            );
+
+        }
+        catch (error) {
+
+            console.error(
+                '❌ Terminal fit error:',
+                error
+            );
+
+        }
+
+    }
+
+
+    /*
+     * Give the browser time to calculate
+     * the terminal container dimensions.
+     */
+
+    requestAnimationFrame(
+        function () {
+
+            fitTerminal();
+
+        }
+    );
+
+
+    /* =====================================================
+       SOCKET.IO
+       ===================================================== */
+
+    const socket = io(window.location.origin,{
+
+        path:
+            '/zcloud-user-terminal/socket.io/',
+
+        transports:
+            ['websocket'],
+
+        upgrade:
+            false
+
+    });
+
+
+    console.log(
+        '✅ SOCKET OBJECT CREATED', window.location.origin
+    );
+
+
+    /* =====================================================
+       RESIZE
+       ===================================================== */
+
+    function sendResize() {
+
+        /*
+         * Always calculate the correct
+         * terminal dimensions first.
+         */
+
+        fitTerminal();
+
+
+        /*
+         * Do not send resize until
+         * socket is connected.
+         */
+
+        if (!socket.connected) {
+
+            return;
+
+        }
+
+
+        const cols =
+            terminal.cols;
+
+
+        const rows =
+            terminal.rows;
+
+
+        console.log(
+            '📐 Sending PTY resize:',
+            cols,
+            'x',
+            rows
+        );
+
+
+        socket.emit(
+            'resize',
+            {
+                cols: cols,
+                rows: rows
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       CONNECT
+       ===================================================== */
+
+    socket.on(
+        'connect',
+        function () {
+
+            console.log(
+                '✅ SOCKET CONNECTED:',
+                socket.id
+            );
+
+
+            setStatus(
+                'Connected',
+                'connected'
+            );
+
+
+            /*
+             * Authenticate the user.
+             */
+
+            socket.emit(
+                'authenticate',
+                {
+                    secret: terminalSecret
+                }
+            );
+
+            console.log('Terminal authentication request sent');
+
+            /*
+             * Send terminal dimensions
+             * after authentication connection.
+             */
+
+            setTimeout(
+                function () {
+
+                    sendResize();
+
+                    terminal.focus();
+
+                },
+                100
+            );
+
+        }
+    );
+
+
+    /* =====================================================
+       READY
+       ===================================================== */
+
+    socket.on(
+        'ready',
+        function (data) {
+
+            console.log(
+                '✅ TERMINAL READY:',
+                data
+            );
+
+
+            setStatus(
+                'Connected',
+                'connected'
+            );
+
+
+            /*
+             * Make absolutely sure the
+             * PTY has the correct dimensions.
+             */
+
+            setTimeout(
+                function () {
+
+                    sendResize();
+
+                    terminal.focus();
+
+                },
+                50
+            );
+
+        }
+    );
+
+
+    /* =====================================================
+       OUTPUT
+       ===================================================== */
+
+    socket.on(
+        'output',
+        function (data) {
+
+            console.log(
+                '📥 OUTPUT:',
+                JSON.stringify(data)
+            );
+
+
+            let output =
+                data;
+
+
+            if (
+                data &&
+                typeof data === 'object'
+            ) {
+
+                if (
+                    typeof data.output ===
+                    'string'
+                ) {
+
+                    output =
+                        data.output;
+
+                }
+
+                else if (
+                    typeof data.data ===
+                    'string'
+                ) {
+
+                    output =
+                        data.data;
+
+                }
+
+            }
+
+
+            /*
+             * Only write actual backend
+             * PTY output.
+             *
+             * No artificial:
+             *
+             * Zcloud Web Terminal
+             * Connecting...
+             *
+             * is written here.
+             */
+
+            terminal.write(
+                String(output)
+            );
+
+        }
+    );
+    /* =====================================================
+       INPUT
+       ===================================================== */
+
+    /*
+     * =====================================================
+     * PASTE PROTECTION
+     * =====================================================
+     *
+     * Ctrl+V
+     * Ctrl+Shift+V
+     * Cmd+V
+     * Cmd+Shift+V
+     * Right-click -> Paste
+     *
+     * OK     = paste clipboard text
+     * Cancel = paste nothing
+     *
+     * IMPORTANT:
+     * Clipboard newlines are converted to spaces.
+     * Therefore pasted commands are NOT automatically
+     * executed.
+     */
+
+
+    /* =====================================================
+       FIND XTERM TEXTAREA
+       ===================================================== */
+
+    const terminalTextarea =
+        terminalElement.querySelector(
+            '.xterm-helper-textarea'
+        );
+
+
+    if (terminalTextarea) {
+
+        terminalTextarea.addEventListener(
+            'paste',
+            function (event) {
+
+                /*
+                 * Prevent xterm from handling the
+                 * clipboard automatically.
+                 */
+
+                event.preventDefault();
+                event.stopPropagation();
+
+
+                /*
+                 * Get clipboard.
+                 */
+
+                const clipboardData =
+                    event.clipboardData ||
+                    window.clipboardData;
+
+
+                if (!clipboardData) {
+
+                    return;
+
+                }
+
+
+                /*
+                 * Read clipboard text.
+                 */
+
+                let text =
+                    clipboardData.getData('text/plain');
+
+
+                if (!text) {
+
+                    return;
+
+                }
+
+
+                console.log(
+                    '📋 TERMINAL PASTE DETECTED:',
+                    JSON.stringify(text)
+                );
+
+
+                /*
+                 * Show confirmation.
+                 */
+
+                const confirmed =
+                    window.confirm(
+                        'Paste detected.\n\n' +
+                        'Do you want to paste this content into the terminal?'
+                    );
+
+
+                /*
+                 * CANCEL
+                 */
+
+                if (!confirmed) {
+
+                    console.log(
+                        '🚫 Paste cancelled'
+                    );
+
+                    terminal.focus();
+
+                    return;
+
+                }
+
+
+                /*
+                 * SOCKET CHECK
+                 */
+
+                if (!socket.connected) {
+
+                    console.warn(
+                        '⚠️ Paste ignored: socket disconnected'
+                    );
+
+                    terminal.focus();
+
+                    return;
+
+                }
+
+
+                /*
+                 * =================================================
+                 * IMPORTANT
+                 * =================================================
+                 *
+                 * Convert clipboard newlines to spaces.
+                 *
+                 * Example:
+                 *
+                 * ls
+                 * pwd
+                 * whoami
+                 *
+                 * becomes:
+                 *
+                 * ls pwd whoami
+                 *
+                 * Therefore Bash does NOT receive ENTER.
+                 */
+
+                text =
+                    text
+                        .replace(/\r\n/g, ' ')
+                        .replace(/\n/g, ' ')
+                        .replace(/\r/g, ' ');
+
+
+                /*
+                 * Remove excessive spaces.
+                 */
+
+                text =
+                    text.replace(
+                        /[ \t]+/g,
+                        ' '
+                    );
+
+
+                /*
+                 * Send pasted text.
+                 */
+
+                socket.emit(
+                    'input',
+                    {
+                        data:
+                            text
+                    }
+                );
+
+
+                console.log(
+                    '✅ Paste sent to PTY'
+                );
+
+
+                terminal.focus();
+
+            },
+            true
+        );
+
+    }
+
+
+    /* =====================================================
+       NORMAL KEYBOARD INPUT
+       ===================================================== */
+
+    terminal.onData(
+        function (data) {
+
+            console.log(
+                '⌨️ XTERM INPUT:',
+                JSON.stringify(data)
+            );
+
+
+            if (!socket.connected) {
+
+                console.warn(
+                    '⚠️ Input ignored: socket disconnected'
+                );
+
+                return;
+
+            }
+
+
+            socket.emit(
+                'input',
+                {
+                    data:
+                        data
+                }
+            );
+
+        }
+    );
+    /* =====================================================
+       BROWSER WINDOW RESIZE
+       ===================================================== */
+
+    window.addEventListener(
+        'resize',
+        function () {
+
+            /*
+             * Wait until browser has
+             * finished layout calculation.
+             */
+
+            requestAnimationFrame(
+                function () {
+
+                    sendResize();
+
+                }
+            );
+
+        }
+    );
+
+
+    /* =====================================================
+       RESIZE OBSERVER
+       ===================================================== */
+
+    /*
+     * This is important.
+     *
+     * The terminal can change size without
+     * the browser window changing size.
+     *
+     * Example:
+     *
+     * - CWP page layout changes
+     * - sidebar opens
+     * - fullscreen
+     * - terminal window changes
+     */
+
+    if (window.ResizeObserver) {
+
+        const resizeObserver =
+            new ResizeObserver(
+                function () {
+
+                    requestAnimationFrame(
+                        function () {
+
+                            sendResize();
+
+                        }
+                    );
+
+                }
+            );
+
+
+        resizeObserver.observe(
+            terminalElement
+        );
+
+    }
+
+
+    /* =====================================================
+       SOCKET ERROR
+       ===================================================== */
+
+    socket.on(
+        'connect_error',
+        function (err) {
+
+            console.error(
+                '❌ SOCKET ERROR:',
+                err.message
+            );
+
+
+            setStatus(
+                'Disconnected',
+                'disconnected'
+            );
+
+        }
+    );
+
+
+    /* =====================================================
+       DISCONNECT
+       ===================================================== */
+
+    socket.on(
+        'disconnect',
+        function (reason) {
+
+            console.warn(
+                '⚠️ DISCONNECTED:',
+                reason
+            );
+
+
+            setStatus(
+                'Disconnected',
+                'disconnected'
+            );
+
+        }
+    );
+
+
+    /* =====================================================
+       CLEAR
+       ===================================================== */
+
+    const clearButton =
+        document.getElementById(
+            'terminalClear'
+        );
+
+
+    if (clearButton) {
+
+        clearButton.addEventListener(
+            'click',
+            function () {
+
+                terminal.clear();
+
+                terminal.focus();
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       FULLSCREEN
+       ===================================================== */
+
+    function toggleFullscreen() {
+
+        terminalWindow.classList.toggle(
+            'fullscreen'
+        );
+
+
+        /*
+         * Wait for CSS fullscreen
+         * dimensions to be applied.
+         */
+
+        setTimeout(
+            function () {
+
+                sendResize();
+
+                terminal.focus();
+
+            },
+            150
+        );
+
+    }
+
+
+    const fullscreenButton =
+        document.getElementById(
+            'terminalFullscreen'
+        );
+
+
+    if (fullscreenButton) {
+
+        fullscreenButton.addEventListener(
+            'click',
+            toggleFullscreen
+        );
+
+    }
+
+
+    const fullscreenButton2 =
+        document.getElementById(
+            'terminalFullscreenButton'
+        );
+
+
+    if (fullscreenButton2) {
+
+        fullscreenButton2.addEventListener(
+            'click',
+            toggleFullscreen
+        );
+
+    }
+
+
+    /* =====================================================
+       YELLOW BUTTON — MINIMIZE
+       ===================================================== */
+
+    const minimizeButton =
+        document.getElementById(
+            'terminalMinimize'
+        );
+
+
+    if (minimizeButton) {
+
+        minimizeButton.addEventListener(
+            'click',
+            function () {
+
+                terminalWindow.classList.toggle(
+                    'zcloud-terminal-minimized'
+                );
+
+
+                const minimized =
+                    terminalWindow.classList.contains(
+                        'zcloud-terminal-minimized'
+                    );
+
+
+                if (minimized) {
+
+                    terminal.focus();
+
+                    return;
+
+                }
+
+
+                /*
+                 * Wait for the terminal
+                 * body to become visible.
+                 */
+
+                setTimeout(
+                    function () {
+
+                        sendResize();
+
+                        terminal.focus();
+
+                    },
+                    150
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       RED BUTTON — CLOSE
+       ===================================================== */
+
+    const closeButton =
+        document.getElementById(
+            'terminalClose'
+        );
+
+
+    if (closeButton) {
+
+        closeButton.addEventListener(
+            'click',
+            function () {
+
+                if (
+                    socket &&
+                    socket.connected
+                ) {
+
+                    socket.disconnect();
+
+                }
+
+
+                terminal.clear();
+
+
+                terminal.write(
+                    '\r\n\x1b[31mTerminal closed.\x1b[0m\r\n'
+                );
+
+
+                setStatus(
+                    'Closed',
+                    'disconnected'
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       KEEP TERMINAL FOCUSED
+       ===================================================== */
+
+    terminalElement.addEventListener(
+        'click',
+        function () {
+
+            terminal.focus();
+
+        }
+    );
+
+
+    /* =====================================================
+       INITIAL RESIZE
+       ===================================================== */
+
+    setTimeout(
+        function () {
+
+            sendResize();
+
+            terminal.focus();
+
+        },
+        500
+    );
+
+
+})();
+
+</script>
